@@ -447,6 +447,43 @@ input::placeholder, textarea::placeholder {{ color: {MUTED} !important; -webkit-
 [data-testid="stToast"] {{ background-color: {CARD} !important; color: {TEXT} !important; }}
 [data-testid="stPopoverBody"] {{ background-color: {CARD} !important; color: {TEXT} !important; }}
 hr {{ border-color: rgba(232,194,92,.35) !important; }}
+/* Streamlit 1.67 widgets are React Aria components, not baseweb: pin them dark too, so the app reads the same
+   when the hosted copy runs Streamlit's light theme (a phone in light mode, or no .streamlit/config.toml) */
+[data-testid="stNumberInputContainer"], [data-testid="stTextInputRootElement"], [data-testid="stDateInputField"],
+.react-aria-ComboBox > [role="group"], [data-testid="stTextArea"] textarea {{
+  background-color: {CARD} !important; border-color: rgba(232,194,92,.55) !important; }}
+[data-testid="stNumberInputField"], [data-testid="stTextInputField"], [data-testid="stTextArea"] textarea,
+.react-aria-ComboBox input, .react-aria-ComboBox [role="combobox"],
+[data-testid="stDateInputField"] [role="spinbutton"], [data-testid="stDateInputField"] [role="group"] span {{
+  color: {TEXT} !important; -webkit-text-fill-color: {TEXT} !important; caret-color: {GOLD}; opacity: 1; }}
+[data-testid="stNumberInputField"]::placeholder, [data-testid="stTextInputField"]::placeholder,
+.react-aria-ComboBox input::placeholder, [data-testid="stTextArea"] textarea::placeholder {{
+  color: {MUTED} !important; -webkit-text-fill-color: {MUTED} !important; opacity: 1; }}
+.react-aria-ComboBox button, .react-aria-ComboBox button svg, [data-testid="stDateInputCalendarButton"],
+[data-testid="stDateInputCalendarButton"] svg, [data-testid="stTextInputClearButton"], [data-testid="stNumberInputClearButton"],
+[data-testid="stNumberInputStepDown"] svg, [data-testid="stNumberInputStepUp"] svg {{
+  color: {TEXT} !important; }}
+.react-aria-Popover, .react-aria-Popover [role="listbox"], [data-testid="stSelectboxVirtualDropdown"],
+[data-testid="stDateInputCalendar"] {{
+  background-color: {CARD} !important; color: {TEXT} !important; border-color: {GOLD_DEEP} !important; }}
+.react-aria-Popover [role="option"], .react-aria-Popover [role="option"] *, [data-testid="stDateInputCalendar"] * {{
+  color: {TEXT} !important; }}
+.react-aria-Popover [role="option"][data-focused], .react-aria-Popover [role="option"][data-hovered],
+.react-aria-Popover [role="option"][aria-selected="true"] {{
+  background-color: {LAPIS_HOVER} !important; }}
+[data-testid="stDateInputCalendar"] [aria-selected="true"], [data-testid="stDateInputCalendar"] [data-selected] {{
+  background-color: {GOLD} !important; color: {INK} !important; }}
+[data-testid="stDateInputCalendar"] [data-selected] *, [data-testid="stDateInputCalendar"] [aria-selected="true"] * {{
+  color: {INK} !important; }}
+/* help (?) icons draw with stroke, which the light theme sets to a dark grey */
+[data-testid="stTooltipIcon"] svg {{ stroke: {MUTED} !important; color: {MUTED} !important; }}
+/* the light theme's red accents: selected page dot, toggles, chosen-church tags */
+[data-testid="stRadioOption"][data-selected="true"] > div > div:first-child {{
+  background-color: {LAPIS} !important; border-color: {GOLD} !important; }}
+[data-testid="stCheckbox"] input[role="switch"]:checked ~ div, [data-testid="stCheckbox"] label:has(input[role="switch"]:checked) > div:first-of-type {{
+  background-color: {LAPIS} !important; }}
+[data-testid="stMultiSelectTagsContainer"] [role="group"] > span {{
+  background-color: {LAPIS} !important; color: #ffffff !important; }}
 /* st.dialog windows (summary links): the box takes Streamlit's theme background, white in light mode, so pin it dark */
 [data-testid="stDialog"] div:has(> [role="dialog"]), [data-testid="stDialog"] [role="dialog"] {{
   background-color: {CARD} !important; color: {TEXT} !important; }}
