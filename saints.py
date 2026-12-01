@@ -15,7 +15,9 @@ Each DAYS entry is one commemoration of one saint (SAINTS key) by some churches:
       nth      "cal","month","weekday","nth": 1..5 or -1 (last) - e.g. the third Sunday of July
     optional   "note", "sources"
 
-SAINTS[key] = {"en": English name, "text": 2-4 sentence summary, "sources": [urls]}.
+SAINTS[key] = {"en": English name, "text": 2-4 sentence summary, "sources": [urls],
+               "relics": where the relics are kept today ("" if unknown), "relics_status": located | divided |
+               claimed | lost | none | unknown, "relics_sources": [urls]}  (the three relic fields are optional).
 Keys start with 's_' so they never collide with feast keys (names.NAMES / explain.TEXT).
 """
 from __future__ import annotations
@@ -135,6 +137,14 @@ def text(key: str) -> str | None:
     return SAINTS.get(key, {}).get("text")
 
 
+RELIC_STATUS = {"located", "divided", "claimed", "lost", "none", "unknown"}
+
+
+def relics(key: str) -> str | None:
+    """Where the saint's relics are kept today (one or two sentences), or None when unknown."""
+    return SAINTS.get(key, {}).get("relics") or None
+
+
 def rule_text(e: dict, trad: dict, month_names) -> str:
     """Plain-English rule, e.g. '23 April (Julian)', 'Pascha +7 days', 'third Sunday of July'."""
     wd = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
@@ -181,6 +191,16 @@ def validate(saints=None, days=None, rites=None, trad_keys=None, feast_keys=None
             errs.append(f"{k}: text length {len(t)} (want 80-700)")
         if not s.get("sources"):
             errs.append(f"{k}: no sources")
+        if "relics_status" in s:
+            st_, rl = s.get("relics_status"), s.get("relics", "")
+            if st_ not in RELIC_STATUS:
+                errs.append(f"{k}: bad relics_status {st_}")
+            if (st_ == "unknown") != (rl == ""):
+                errs.append(f"{k}: relics text must be empty exactly when relics_status is unknown")
+            if len(rl) > 300:
+                errs.append(f"{k}: relics text {len(rl)} chars (max 300)")
+            if rl and st_ != "none" and not s.get("relics_sources"):
+                errs.append(f"{k}: relics stated without relics_sources")
     used = set()
     for i, e in enumerate(days):
         tag = f"days[{i}] {e.get('key')}"

@@ -315,3 +315,291 @@ Data file: `saints_armenian_syriac.json` (schema of `saints.py`). Checked with `
 - Wikipedia articles for biographies (fetched via the MediaWiki API)
 
 All summaries are original wording. In the JSON, each saint's `sources` support the biography; each day entry's `sources` give the calendar(s) that state that date for that church.
+
+# Relics: where each saint's relics are kept (added 1 December 2026)
+
+Each saint's pop-up now ends with a 'Relics:' line saying where the relics are kept today, with its own source links
+(marked r1, r2). The data are the fields `relics`, `relics_status` and `relics_sources` in `saints_data.py`,
+compiled in four research tracks (reports below). The wording is original; where a place only claims the relics,
+or where the remains are lost, the line says so.
+
+Status of the 281 saints: located 113, divided between several places 36, claimed (disputed or legendary) 63, lost 38, none by nature (angels, Elijah, collective feasts) 26, not found 5 (St Astius of Dyrrachium, St Cyril of Alexandria, St Filipos of Debre Bizen, St John Climacus (of the Ladder), Sts Ghevond and the Priests (Ghevondyants)); for those five no line is shown.
+
+Limits: most statements rest on one source, usually the Wikipedia article on the saint or the shrine, with a
+second source (shrine, monastery, diocesan or patriarchal site) for the major shrines; Wikipedia's API was
+rate-limited, so some articles were read through web search. Several Coptic and Ethiopian entries rest on church
+or hagiographic sources only. Nine Armenian and Syriac 'lost' entries record a historical burial with no present
+relic found, rather than proof of destruction. St Charles Lwanga's present resting place after the 2024 return of
+relics to Uganda is left unstated, and St Andrew Dung-Lac's skull rests on one diocesan report. Small relics in
+many churches are not listed. St John the Apostle's empty tomb at Ephesus is filed as 'lost'.
+
+## Relics research – shared and Coptic/Ethiopian saints (Sky Paschalion)
+
+Companion to `relics_shared_coptic.json`. Keys covered: 79 of 79 input keys (all).
+
+### Counts per status
+
+| status | n |
+|---|---|
+| located | 19 |
+| divided | 13 |
+| claimed | 27 |
+| lost | 10 |
+| none | 8 |
+| unknown | 2 |
+
+### Unknown (relics left empty)
+
+- `s_cyril_of_alexandria` – No source located that states where he was buried or where relics are kept today; searches found only a minor relic in a US basilica, not enough to state a location.
+- `s_filipos_of_debre_bizen` – Sources on Debre Bizen (Eritrea) describe the monastery and his caves but none states his burial place or relics.
+
+### Claimed (disputed or legendary)
+
+- `s_abreha_and_atsbeha` – Burial in their rock church rests on local tradition only (Wikipedia: 'claimed to be entombed').
+- `s_anne_and_joachim` – Medieval relic traditions (Apt, Düren); no historical attestation.
+- `s_anthony_great` – Secret grave per Athanasius; French (Saint-Antoine-l'Abbaye vs Arles) and Coptic claims compete.
+- `s_barbara` – Historicity of the saint doubted; Kyiv and other relics rest on tradition.
+- `s_barnabas` – Tomb found by vision in 478; excavated tombs were empty.
+- `s_catherine_of_alexandria` – Sinai relics rest on an alleged c. 800 rediscovery.
+- `s_cosmas_and_damian` – Several competing skull claims (Madrid, Munich, formerly Bremen).
+- `s_cyricus_and_julitta` – Only an unsourced infobox line and the Auxerre translation story support the French claims.
+- `s_ewostatewos` – Burial in Armenia known only from the Synaxarium; site unidentified.
+- `s_frumentius` – Enda Abba Salama 'claims' his relics (Encyclopaedia Aethiopica wording).
+- `s_george` – Lod tomb is traditional; many rival relic claims.
+- `s_holy_innocents` – Multiple churches claim bodies; identification is legendary.
+- `s_james_brother_of_the_lord` – Armenian tradition (Jerusalem) vs Western identification with James the Less (Rome).
+- `s_james_son_of_alphaeus` – Relics at Santi Apostoli are of 'James the Less'; Byzantine tradition distinguishes the two.
+- `s_james_son_of_zebedee` – Compostela discovery is a 9th-century legend; head claimed in Jerusalem.
+- `s_john_the_baptist` – Head claimed by three sites, right hand by two; Coptic claim at St Macarius.
+- `s_lalibela` – Tomb at Bete Golgotha rests on local tradition and is not open.
+- `s_libanos` – Identification of his body among Debre Libanos (Ham) mummies is oral tradition.
+- `s_marina_of_antioch` – Hand in Cairo and Montefiascone relics are traditional; Eastern/Western identities merged.
+- `s_mary_magdalene` – Saint-Maximin skull found in 1279; Vézelay held a rival claim.
+- `s_mary_of_egypt` – Scattered relics of a legendary figure.
+- `s_matthias` – Helena translation story; Georgian (Gonio) rival claim.
+- `s_mercurius` – Coptic tradition of a partial translation from Caesarea.
+- `s_paul_first_hermit` – Coptic monastery tradition vs Western relics (Ravenna).
+- `s_polycarp` – Body burned at martyrdom; Roman relics attributed.
+- `s_samuel_of_waldebba` – Burial and translation known only through hagiographic tradition ('reportedly').
+- `s_thaddaeus_apostle` – Armenian (Iran) and Western (St Peter's, as Jude) claims differ.
+
+### Lost
+
+- `s_dioscorus`
+- `s_ephrem`
+- `s_forty_martyrs_of_sebaste`
+- `s_pachomius`
+- `s_peter_seal_of_martyrs`
+- `s_sergius_and_bacchus`
+- `s_severus_of_antioch`
+- `s_shenoute`
+- `s_simeon_stylites`
+- `s_yared`
+
+### Judgement calls worth reviewing
+
+- `s_aregawi`, `s_garima`: marked **none** because Ethiopian tradition says each was taken up / vanished; for Garima the EOTC source also notes that 'some say' he died, so no tomb claim was found rather than positively excluded.
+- `s_yared`, `s_shenoute`, `s_peter_seal_of_martyrs`, `s_dioscorus`, `s_pachomius`, `s_severus_of_antioch`: burial place recorded in sources but no surviving grave or relic identified, so **lost** rather than unknown.
+- `s_kyrillos_vi`: translation date given as November 1972 (monastery and EOTC/Coptic sources); English Wikipedia says November 1971.
+- `s_arsema` uses the Armenian shrine of Hripsime (Vagharshapat); the Ethiopian churches of Arsema on Lake Tana are dedications, not relic sites.
+- Archangels (Gabriel, Michael, Raphael, Uriel) and Elijah: **none**; no sources attached for three archangels (allowed for 'none').
+- Ignatius, Philip, Matthew, Josaphat: marked **located** where a single church is the accepted resting place (Philip's empty Hierapolis tomb noted).
+
+### Main sources
+
+- English Wikipedia articles on each saint (fetched via the MediaWiki API, relics/veneration sections), plus articles on the shrines (Monastery of St Mina, St Macarius, St Pishoy, Debre Libanos, Saint Hripsime Church, Saint Mark's relics).
+- Coptic: copticchurch.net Synaxarium pages, copticorthodox.church (St Mina Monastery), kellia.org Synaxarium, stmina-monastery.org, OrthodoxWiki, Coptic Encyclopedia (Claremont CCDL) on the Enaton.
+- Ethiopian/Eritrean: eotcmk.org (Mahibere Kidusan), english.eritreantewahdo.org, Encyclopaedia Aethiopica entries via habeshahistory.com and sewasew.com, Dictionary of African Christian Biography, Princeton UP (Belcher & Kleiner, Walatta Petros).
+- Western/Byzantine: Catholic Encyclopedia (newadvent.org), johnsanidopoulos.com (relic surveys), Vatican Jubilee 2025 site (San Clemente), saintsinrome.com, Biblical Archaeology Society, CNEWA.
+
+### Limits
+
+- Wikipedia rate-limited bulk fetching; 75 of 79 article wikitexts were retrieved via the API. Not retrieved: `s_abraam_of_fayoum`, `s_gabra_manfas_qeddus`, `s_john_the_short`, `s_libanos` (Abuna Libanos has no article); these were covered by web search results, including the Wikipedia pages where they exist.
+- Many Coptic/Ethiopian statements rest on church or tradition sources, not scholarly verification; wording reflects this ('tradition', 'claims').
+- Each 'relics' text was written fresh (not copied) and checked: ≤260 characters, ≤2 sentences, does not begin with 'Relics'.
+
+## Relics of Latin-track saints (Sky Paschalion)
+
+File: relics_latin.json — 76 keys (all input keys covered). Researched December 2026.
+
+### Counts per status
+
+| status | n |
+|---|---|
+| located | 39 |
+| divided | 14 |
+| claimed | 15 |
+| lost | 7 |
+| none | 1 |
+| unknown | 0 |
+
+### Unknown
+
+None. Every saint had at least one usable source.
+
+### Claimed (disputed or traditional)
+
+- `s_beheading_of_john_the_baptist` (Beheading of St John the Baptist): Head claimed by three sites (Damascus, Rome, Amiens); body tradition at Sebastia.
+- `s_benedict` (St Benedict): Montecassino and Fleury (Saint-Benoît-sur-Loire) both claim the body.
+- `s_blaise` (St Blaise): Multiple competing claims (Dubrovnik, Maratea and many others); authenticity uncertain.
+- `s_chair_of_peter` (Chair of St Peter): Object relic; the chair in Bernini's Cathedra is largely a 9th-century throne.
+- `s_cornelius_and_cyprian` (Sts Cornelius and Cyprian): Medieval translations claimed by Kornelimünster and several French/Italian cities.
+- `s_jerome` (St Jerome): Translation from Bethlehem to Santa Maria Maggiore is traditional; location inside the basilica uncertain.
+- `s_john_damascene` (St John Damascene): Tomb shown at Mar Saba; reported 14th-century move to Constantinople.
+- `s_juan_diego` (St Juan Diego Cuauhtlatoatzin): Burial at the first Tepeyac chapel rests on tradition; no identified remains.
+- `s_justin_martyr` (St Justin Martyr): Sacrofano, Malta and Annapolis claims.
+- `s_martha_mary_and_lazarus` (Sts Martha, Mary and Lazarus): Provençal (Tarascon) and Cypriot (Larnaca) traditions; Mary of Bethany has no distinct claim found.
+- `s_patrick` (St Patrick): Downpatrick grave is traditional and unproven; Saul also named.
+- `s_perpetua_and_felicity` (Sts Perpetua and Felicity): Original tomb site at Carthage is a ruin; Vierzon claims relics of Perpetua.
+- `s_scholastica` (St Scholastica): Montecassino and Le Mans both claim the relics.
+- `s_simon_and_jude` (Sts Simon and Jude): St Peter's altar of St Joseph by Roman tradition; Toulouse, Reims and Qareh Kelisa also claim.
+- `s_timothy_and_titus` (Sts Timothy and Titus): Termoli claim for Timothy (1945 rediscovery); Titus's skull at Heraklion rests on tradition.
+
+### Lost
+
+- `s_bonaventure` (St Bonaventure): His body in Lyon, France, is lost: his incorrupt head was hidden and lost during the French Revolution; an arm and hand survive in the parish church of San Nicola, Bagnoregio, Italy.
+- `s_gregory_of_narek` (St Gregory of Narek): His mausoleum at Narek monastery near Lake Van, Turkey, was destroyed in the mid-20th century after the monastery was abandoned; one relic is kept in the treasury of Holy Etchmiadzin, Armenia.
+- `s_irenaeus` (St Irenaeus): His tomb in the Church of Saint-Irénée, Lyon, France, was devastated by Huguenots in 1562; several relics said to be his are kept in churches of Lyon.
+- `s_john_henry_newman` (St John Henry Newman): No bones were found when his grave at the Oratory cemetery, Rednal, Birmingham, England, was opened in 2008; the Birmingham Oratory is his principal shrine.
+- `s_maximilian_kolbe` (St Maximilian Kolbe): His body was cremated at Auschwitz, Poland, on 15 August 1941; hair relics and personal effects are kept at the friary of Niepokalanów, Poland.
+- `s_teresa_benedicta_of_the_cross` (St Teresa Benedicta of the Cross (Edith Stein)): She was murdered at Auschwitz-Birkenau, Poland, in August 1942 and no remains survive; secondary relics, such as a piece of her robe, are kept elsewhere, e.g. Cologne Cathedral.
+- `s_thomas_becket` (St Thomas Becket): His shrine in Canterbury Cathedral, England (UK), was destroyed in 1538 on Henry VIII's orders, and his bones were destroyed with it.
+
+### Points to note
+
+- `s_charles_lwanga_and_companions`: the bones of Charles Lwanga were brought from Rome (Missionaries of Africa) to Uganda in September 2024. Some sources call this a temporary loan for an exhibition, others a return, so the entry does not say where they are kept now.
+- `s_andrew_dung_lac_and_companions`: the location of Andrew Dũng-Lạc's skull (St Joseph's Cathedral, Hanoi) comes from a single diocesan news page, so it is worded as 'reported'.
+- `s_bernard_of_clairvaux` and `s_martin_of_tours` are marked 'located' because the surviving relics are at a known place (Troyes; Tours), although most of the original remains were destroyed (in the French Revolution; by the Huguenots in 1562).
+- `s_guardian_angels` is 'none' (no bodily relics).
+
+### Main sources
+
+- English Wikipedia articles on each saint (sections on relics, veneration and legacy, and the infobox shrine fields), read as wikitext through the MediaWiki raw endpoint.
+- Catholic Bishops' Conference of Korea (cbck.or.kr) and korea.net (Korean martyrs); Missions Étrangères de Paris (missionsetrangeres.com) (Vietnamese martyrs).
+- Governorate of Vatican City State (vaticanstate.va) (Agatha, Catania); Japan Tourism Agency multilingual database (mlit.go.jp) and Instituto Cultural de Macau (icm.gov.mo) (Nagasaki martyrs).
+- The Independent (Uganda) and Mill Hill Missionaries (Uganda martyrs, 2024); Schaff-Herzog Encyclopedia on CCEL (John Damascene); Acta Sanctorum (Scholastica, Le Mans); studies of Jerome's cult (hunghist.org).
+
+## Relics of Byzantine-rite saints: report
+
+Companion to relics_byzantine.json (80 keys, Byzantine track of Sky Paschalion). Each entry gives the present (2026) location of the body or principal relics, a status, and supporting URLs. Relic texts are original wording, at most 260 characters.
+
+### Counts per status
+
+| status | n |
+|---|---|
+| located | 35 |
+| divided | 4 |
+| claimed | 17 |
+| lost | 11 |
+| none | 11 |
+| unknown | 2 |
+| **total** | 80 |
+
+### Unknown (relics left empty)
+
+- `s_astius` (St Astius of Dyrrachium): No reliable source names a present resting place; only a tourist page mentions an unspecified 'relic portion' in the modern Durrës cathedral.
+- `s_john_climacus` (St John Climacus (of the Ladder)): Only an unreliable aggregator site places his relics at St Catherine's, Sinai; no monastery, scholarly or encyclopaedic source confirms it.
+
+### Claimed (disputed or traditional attribution)
+
+- `s_anthony_of_kyiv` (St Anthony of the Kyiv Caves): Relics never found; only tradition places him hidden in the Near Caves.
+- `s_constantine_and_helen` (Sts Constantine and Helen): Constantine's tomb lost; Helen's remains claimed by Santa Maria in Aracoeli among others.
+- `s_david_builder` (St David the Builder): Gelati tombstone attribution is traditional, not proven.
+- `s_epiphanius_of_salamis` (St Epiphanius of Cyprus): Body taken to Constantinople and lost; Kykkos skull is a claim.
+- `s_gregory_of_nyssa` (St Gregory of Nyssa): Competing claims (Athens head, St Peter's Rome, others).
+- `s_john_baptist` (St John the Baptist (the Forerunner)): Several places claim the head; right hand claimed by Cetinje.
+- `s_john_of_kronstadt` (St John of Kronstadt): Tomb never opened; whether remains are still there is uncertain.
+- `s_jude_apostle` (St Jude the Apostle, brother of the Lord): Competing claims: St Peter's Rome, Toulouse, Armenian tradition.
+- `s_lazarus_of_bethany` (St Lazarus of Bethany (the Four-days dead)): Larnaca remains identified as his after 1972; main body lost after 1204.
+- `s_marina` (St Marina (Margaret) the Great-martyr): Competing claims: Vatopedi hand, Montefiascone, Athens.
+- `s_maximus_confessor` (St Maximus the Confessor): Tsageri identification rests on tradition plus a 2010 excavation.
+- `s_paraskevi` (St Paraskevi of Rome): Skull at Petraki and body at Pounta rest on tradition.
+- `s_sergius_and_herman_valaam` (Sts Sergius and Herman of Valaam): Relics unopened; identification rests on monastic tradition.
+- `s_simon_zealot` (St Simon the Zealot): Competing claims: St Peter's Rome, Toulouse, Abkhazia.
+- `s_tamar_of_georgia` (St Tamar, Queen of Georgia): Burial place unknown; Gelati and Holy Land traditions.
+- `s_thecla` (St Thecla): Two traditional tomb sites (Meryemlik, Maaloula) plus Western claims.
+- `s_theodore_tyro` (St Theodore the Recruit (Tyron)): Brindisi body and Gaeta head are medieval claims.
+
+### Lost
+
+- `s_boris_and_gleb` (Sts Boris and Gleb)
+- `s_boris_of_bulgaria` (St Tsar Boris-Michael of Bulgaria)
+- `s_euthymius_great` (St Euthymius the Great)
+- `s_gorazd_of_prague` (St Gorazd of Prague)
+- `s_john_of_damascus` (St John of Damascus)
+- `s_olga_of_kyiv` (St Olga of Kyiv)
+- `s_porphyrios` (St Porphyrios of Kafsokalyvia)
+- `s_romanos_melodist` (St Romanos the Melodist)
+- `s_sava_of_serbia` (St Sava of Serbia)
+- `s_theodosius_cenobiarch` (St Theodosius the Cenobiarch)
+- `s_theodosius_of_kyiv` (St Theodosius of the Kyiv Caves)
+
+### Notes for integration
+
+- `none` is used for the 11 collective commemorations (councils, synaxes, Myrrhbearers, Twelve Apostles, Three Hierarchs, New Martyrs, Seven Saints). Their texts briefly point to where the individual saints' relics lie. 4 of them carry no source URL.
+- 20th-century moves are recorded: Alexander Nevsky (returned 1989), Seraphim of Sarov (Diveyevo 1991), Tikhon (found 1992), Innocent (uncovered 1994), Gabriel of Białystok (from Grodno 1992), Prince Lazar (Ravanica 1989), Demetrius of Thessalonica (returned from Italy 1978/1980), Sabbas (returned from Venice 1965), Clement of Ohrid (Plaošnik 2002), Theodore Romzha (enshrined 2003), Maxim Sandovich (Gorlice 2007). Brâncoveanu's sons Ștefan and Matei: relics uncovered at St George the New in March 2026 (OrthoChristian report).
+- Several sources are pilgrim blogs (notably johnsanidopoulos.com and orthochristian.com). Where possible they are paired with Wikipedia or official monastery or patriarchate pages. Aggregator sites such as livesofthesaintscalendar.com were not used.
+- Wikipedia's API rate-limited bulk fetching (HTTP 429). Articles were fetched in batches, and 16 article titles could not be fetched that way; those saints were checked by web search instead.
+
+### Main sources (domain: number of citations)
+
+- en.wikipedia.org: 62
+- www.johnsanidopoulos.com: 15
+- orthochristian.com: 12
+- orthodoxwiki.org: 5
+- www.oca.org: 5
+- obitel-minsk.org: 3
+- basilica.ro: 3
+- www.vaticanstate.va: 3
+- www.sttikhonsmonastery.org: 2
+- www.newworldencyclopedia.org: 2
+- muzejohrid.mk: 2
+- www.mystagogyresourcecenter.com: 2
+- www.regionsaris.sk: 2
+- www.hermitagemuseum.org: 1
+- www.macedonian-heritage.gr: 1
+
+## Relics research: Armenian, West Syriac and East Syriac track
+
+Keys covered: 46 of 46 (all input keys).
+
+### Counts per status
+
+| Status | Count |
+|---|---|
+| located | 20 |
+| divided | 5 |
+| claimed | 4 |
+| lost | 9 |
+| none | 7 |
+| unknown | 1 |
+
+### Unknown keys
+
+- s_ghevond_priests (Sts Ghevond and the Priests (Ghevondyants)): Sources say only that a Christian named Khuzik coffined the bodies in Persia (454); no record of where they lie today.
+
+### Claimed keys
+
+- s_mari_apostle (St Mari the Apostle): Burial at Dayr Qunni rests on the legendary Acts of Mari; no modern relic record found.
+- s_shmoni_and_her_sons (St Shmoni and her Seven Sons): Antioch, Cologne (St Andreas) and Rome (San Pietro in Vincoli) all claim the Maccabean martyrs' relics.
+- s_shushanik (St Shushanik): Metekhi Church tradition (6th-c. translation from Tsurtavi) is not supported by early sources (Caucasus Journal of Social Sciences study).
+- s_tiridates_ashkhen_khosrovidukht (Sts Tiridates, Ashkhen and Khosrovidukht): Graves at Tordan are attested only by later tradition; Kemah is an alternative tradition; church abandoned since 1915.
+
+### Notes on judgement calls
+
+- Gregory the Illuminator: right-arm relics are held both at Holy Etchmiadzin and at the Catholicosate of Cilicia in Antelias (the Armenian Patriarchates of Jerusalem and Constantinople also claim right-arm relics, per Wikipedia); entered as 'divided'.
+- Kuriakose Elias Chavara: the Syro-Malabar Church and CMI sites state his remains were moved to Mannanam in 1889; the Koonammavu parish disputes this. Entered as 'located' at Mannanam, with the dispute noted.
+- 'lost' is used where a historical burial is documented but the site is ruined, unidentified, or has no present relic record (Addai, Barsoum, Isaac the Syrian, Jacob Baradaeus, John Maron, Mar Aba, Narsai, Nerses the Great, Shimun bar Sabbae). The wording says 'no surviving relics are recorded' rather than asserting destruction.
+- Collective feasts (Four Evangelists, Holy Confessors, Greek Doctors, Holy Translators, Vardanants, Armenian Genocide martyrs) and the Archangels are 'none'.
+
+### Main sources
+
+- Wikipedia articles for each saint and shrine (MediaWiki API wikitext), e.g. Gregory the Illuminator, Saint Hripsime Church, Jacob of Nisibis, Behnam, Sarah and the Forty Martyrs, Mor Gabriel Monastery, Mor Bar Sauma Monastery.
+- Armenian Church sites: armenianchurch.org (Mother See of Holy Etchmiadzin), armenianorthodoxchurch.org (Catholicosate of Cilicia), armenianchurch.us, armenianprelacy.org.
+- Syriac Orthodox and Malankara: syriacorthodoxresources.org (Manjinikkara), syriacpatriarchate.org (Jacob of Serugh encyclical), Syriac Heritage Project, syriaca.org.
+- Maronite and Syro-Malabar: rafqa.com, EWTN (Nimatullah), destinationlebanon.gov.lb (Kfarhay), syromalabarchurch.in, saintchavara.org, irinjalakudadiocese.com, chfsisters.com.
+- Scholarly and heritage records: Cult of Saints in Late Antiquity database (Oxford, Shimun bar Sabbae), Caucasus Journal of Social Sciences (Shushanik burial), French Ministry of Culture and Fraternité en Irak (Mar Behnam rebuilding).
+
+### Limitations
+
+- The Wikipedia API rate-limited some requests; those pages were re-fetched or replaced by web searches. Status reflects sources found within a few minutes per saint; second-source checks were done for the major shrines but not for every entry.

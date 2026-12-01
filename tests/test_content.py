@@ -173,6 +173,16 @@ def test_saints_data_valid_and_dated():
             missing = {e["key"] for e in ents} - got
             assert not missing, (t["key"], gy, sorted(missing)[:5])
 
+def test_saints_relics_fields():
+    import saints
+    with_rel = [k for k, s in saints.SAINTS.items() if "relics_status" in s]
+    assert len(with_rel) == len(saints.SAINTS), "every saint needs a relics_status (use 'unknown' when not sourced)"
+    for k in with_rel:
+        s = saints.SAINTS[k]
+        assert s["relics_status"] in saints.RELIC_STATUS, k
+        assert (s["relics_status"] == "unknown") == (s.get("relics", "") == ""), k
+        assert not s.get("relics", "").lower().startswith("relics"), k
+
 if __name__ == "__main__":
     import inspect
     fails = 0

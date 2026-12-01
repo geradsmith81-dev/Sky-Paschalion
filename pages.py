@@ -136,6 +136,12 @@ def saint_chip(key: str, rank: str, info=None, pop: str = "inline") -> str:
     srcs = saints.SAINTS.get(key, {}).get("sources", [])[:3]
     links = " ".join(f"<a href='{E(u)}' target='_blank' rel='noopener'>[{i + 1}]</a>" for i, u in enumerate(srcs))
     foot = f"<div class='px-pop-src'>{' · '.join(meta)}{(' · ' + links) if links else ''}</div>"
+    rel = saints.relics(key)
+    if rel:
+        rsrc = saints.SAINTS.get(key, {}).get("relics_sources", [])[:2]
+        rlinks = " ".join(f"<a href='{E(u)}' target='_blank' rel='noopener'>[r{i + 1}]</a>" for i, u in enumerate(rsrc))
+        foot = (f"<div class='px-pop-relics' style='margin-top:.45rem'><b>Relics:</b> {E(rel)}"
+                f"{(' ' + rlinks) if rlinks else ''}</div>") + foot
     return explain_pop(key, chip, None, pop, text=saints.text(key) or "", title=saints.name(key), foot_html=foot)
 
 
