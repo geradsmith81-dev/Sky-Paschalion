@@ -26,6 +26,19 @@ import sects
 import sky_engine
 import sky_layer
 import theme
+import inspect
+
+
+# Month lists open without the phone or tablet keyboard (user request, Dec 2026): filter_mode=None turns typing off in
+# the box, so the keyboard stays closed and the whole list can be scrolled. (Streamlit makes only lists of up to 10
+# items keyboard-free by itself.) An older Streamlit without filter_mode gets an ordinary box.
+_NO_TYPING = {'filter_mode': None} if 'filter_mode' in inspect.signature(st.selectbox).parameters else {}
+
+
+def month_box(where, *args, **kwargs):
+    """where.selectbox(...) without typing, for month lists."""
+    return where.selectbox(*args, **kwargs, **_NO_TYPING)
+
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 E = html.escape
@@ -336,7 +349,7 @@ def render_month(ctx):
     with a:
         st.button("◀ Previous", key="mon_prev", on_click=_shift_month, args=(c, k_y, k_m, -1))
     with b:
-        st.selectbox("Month", list(range(1, cal.months_in_year(c, st.session_state[k_y]) + 1)), key=k_m,
+        month_box(st, "Month", list(range(1, cal.months_in_year(c, st.session_state[k_y]) + 1)), key=k_m,
                      format_func=lambda m: L.month_name(c, m, lg))
     with cc:
         st.number_input(f"Year ({cal.ERA[c]})", min_value=1, max_value=9000, step=1, key=k_y)
