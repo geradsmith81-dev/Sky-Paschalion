@@ -34,7 +34,7 @@ All returned `date` values are proleptic Gregorian civil dates.
 """
 from __future__ import annotations
 
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timedelta
 from functools import lru_cache
 
 import calendars as cal

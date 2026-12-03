@@ -6,6 +6,7 @@ apply_preset.
 from __future__ import annotations
 
 import html
+import logging
 import os
 import re
 from datetime import date, datetime, timedelta
@@ -26,22 +27,14 @@ import sects
 import sky_engine
 import sky_layer
 import theme
-import inspect
-
-
-# Month lists open without the phone or tablet keyboard (user request, Dec 2026): filter_mode=None turns typing off in
-# the box, so the keyboard stays closed and the whole list can be scrolled. (Streamlit makes only lists of up to 10
-# items keyboard-free by itself.) An older Streamlit without filter_mode gets an ordinary box.
-_NO_TYPING = {'filter_mode': None} if 'filter_mode' in inspect.signature(st.selectbox).parameters else {}
-
-
-def month_box(where, *args, **kwargs):
-    """where.selectbox(...) without typing, for month lists."""
-    return where.selectbox(*args, **kwargs, **_NO_TYPING)
+# Month lists open without the phone or tablet keyboard (user request, Dec 2026): sharedcore.ui.month_box calls
+# selectbox with filter_mode=None (an older Streamlit without filter_mode gets an ordinary box).
+from sharedcore.ui import month_box
 
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 E = html.escape
+log = logging.getLogger("skypaschalion.pages")
 
 
 # ============================================================================== small helpers
@@ -214,12 +207,13 @@ def _sky_covers(d: date) -> bool:
     """True if the loaded ephemeris covers d with a margin (the Moon's next full/new moon is searched ahead)."""
     try:
         return sky_engine.covers(d - timedelta(days=40)) and sky_engine.covers(d + timedelta(days=40))
-    except Exception:
+    except Exception:  # noqa: BLE001 - no ephemeris loaded: the page shows its "no sky data" text instead
+        log.debug("ephemeris coverage check failed for %s", d, exc_info=True)
         return False
 
 
 def render_today(ctx):
-    t, c, r, lg, v = ctx["trad"], ctx["cal"], ctx["rule"], ctx["lang"], ctx["variant"]
+    c, r, lg = ctx["cal"], ctx["rule"], ctx["lang"]
     pl, now, d = ctx["place"], ctx["now"], ctx["today"]
     lat, lon, tz = pl["lat"], pl["lon"], pl["tz"]
     sky_ok = _sky_covers(d)
@@ -358,13 +352,13 @@ def render_month(ctx):
     y, m = int(st.session_state[k_y]), int(st.session_state[k_m])
     try:
         days = cal.month_dates(c, y, m)
-    except Exception as ex:   # out of datetime range
+    except (ValueError, OverflowError) as ex:   # out of datetime range
         st.html(f"<div class='px-warn'>That month cannot be shown ({E(str(ex))}).</div>")
         return
     if days[0].year < 2 or days[-1].year > 9998:
         st.html("<div class='px-warn'>That month is outside the supported range of years.</div>")
         return
-    k, r, v = ctx["trad_key"], ctx["rule"], ctx["variant"]
+    k, r = ctx["trad_key"], ctx["rule"]
     events, notes = L.events_between(k, c, r, days[0], days[-1])
     st.html(f"<h3 style='margin:.2rem 0'>{L.month_name_html(c, m, lg)} {y} {E(cal.ERA[c])}</h3>"
             f"<div class='px-muted'>{E(L.cal_label(c))} · civil dates {E(L.civil(days[0]))} – {E(L.civil(days[-1]))} (Gregorian)</div>")
@@ -422,7 +416,7 @@ def render_year(ctx):
     try:
         s = cal.year_start(c, y)
         e = cal.year_start(c, y + 1) - timedelta(days=1)
-    except Exception as ex:
+    except (ValueError, OverflowError) as ex:   # out of datetime range
         st.html(f"<div class='px-warn'>That year cannot be shown ({E(str(ex))}).</div>")
         return
     if s.year < 2 or e.year > 9998:
@@ -816,7 +810,8 @@ def render_about(ctx):
     try:
         _, _, fname = sky_engine.load()
         eph = os.path.basename(str(fname))
-    except Exception:
+    except Exception:  # noqa: BLE001 - the About page still shows; the ephemeris problem is logged
+        log.warning("ephemeris not loaded", exc_info=True)
         eph = "not loaded"
     st.caption(f"Ephemeris in use: {eph}. Place search: GeoNames (CC BY 4.0) via geonamescache. "
                "Magnetic declination: World Magnetic Model 2025 (NOAA/BGS) via pygeomag.")

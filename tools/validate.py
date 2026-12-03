@@ -189,7 +189,7 @@ for d in daterange(a, b):
             eth_mis_years.add(d.year)
         g = ETH.to_gregorian(*ymd(et))
         cnt["ethiopian_back"] += (g.year, g.month, g.day) == ymd(d)
-    except Exception as exc:  # recorded, not hidden
+    except Exception as exc:  # noqa: BLE001 - recorded in the results (ethiopian_pkg_not_comparable), not hidden
         cnt["ethiopian_pkg_not_comparable"] += 1
         if len(eth_err) < 3:
             eth_err.append(f"{d} -> {ymd(et)}: {exc!r}")

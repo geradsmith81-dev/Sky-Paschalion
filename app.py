@@ -3,9 +3,10 @@ from NASA JPL astronomy.
 
 Run:  streamlit run app.py      (desktop: double-click "Start app.pyw", port 8514)
 """
+import logging
 import os
 import sys
-from datetime import date, datetime
+from datetime import datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
@@ -23,15 +24,13 @@ dk.require_password(st)
 
 from zoneinfo import ZoneInfo  # noqa: E402
 
-import calendars as cal  # noqa: E402
 import device  # noqa: E402
 import liturgy as L  # noqa: E402
 import locator  # noqa: E402
-import names  # noqa: E402
 import pages  # noqa: E402
 import places  # noqa: E402
 import sects  # noqa: E402
-import sky_layer  # noqa: E402
+import sky_engine  # noqa: E402
 import theme  # noqa: E402
 
 PAGES = {
@@ -97,13 +96,14 @@ def _browser_tz():
     """The browser's time zone name, or None when it is missing or not a known IANA zone (it comes from the browser)."""
     try:
         tz = st.context.timezone
-    except Exception:
+    except Exception:  # noqa: BLE001 - optional browser detail; None makes the app use the place's own zone
+        logging.getLogger("skypaschalion.app").debug("browser time zone not available", exc_info=True)
         return None
     if not isinstance(tz, str) or not tz or len(tz) > 64:
         return None
     try:
         ZoneInfo(tz)
-    except Exception:
+    except (KeyError, ValueError, OSError):  # not a zone this computer knows (ZoneInfoNotFoundError is a KeyError)
         return None
     return tz
 
@@ -247,7 +247,11 @@ if _lk2.button("Churches by founding apostle", type="tertiary", icon=":material/
                help="Which apostle each church traces its foundation to"):
     pages.dialog_apostles(ctx)
 
-PAGES[page][1](ctx)
+try:
+    PAGES[page][1](ctx)
+except sky_engine.EphemerisMissing as _exc:   # hosted copy whose first download of de440s.bsp failed
+    st.warning(f"This page needs the NASA JPL astronomy file de440s.bsp, which is not available: {_exc} "
+               "The page will work once the file can be downloaded or is put into the 'ephem' folder.")
 
 st.html("<div class='px-meander' role='presentation' style='margin-top:1.2rem'></div>"
         "<div class='px-muted' style='font-size:.8rem'>Astronomy: NASA JPL DE440s via Skyfield. Dates follow each "

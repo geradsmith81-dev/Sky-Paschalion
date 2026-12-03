@@ -18,7 +18,7 @@ If neither is found, de440s.bsp is downloaded from JPL: on the desktop copy into
 from __future__ import annotations
 
 import os
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timedelta
 from functools import lru_cache
 
 import numpy as np

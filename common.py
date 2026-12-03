@@ -10,8 +10,8 @@ local observance.
 """
 from __future__ import annotations
 
+import logging
 from collections import Counter, defaultdict
-from datetime import date
 
 import feasts
 import liturgy as L
@@ -141,7 +141,8 @@ def weekly_fast_churches(year: int) -> int:
         try:
             if L.weekly_fasts(t["key"], p["fixed_calendar"], p["paschalion"], year):
                 n += 1
-        except Exception:
-            pass
+        except (ValueError, OverflowError):  # a year outside the supported range: that church is not counted
+            logging.getLogger("skypaschalion.common").warning("weekly fasts of %s in %s could not be computed",
+                                                              t["key"], year, exc_info=True)
     return n
 

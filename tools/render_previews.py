@@ -16,8 +16,23 @@ import time
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
-os.environ.setdefault("SKY_EPHEM_DIR", r"C:\AfterglowApp\ephem")
-EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+os.environ.setdefault("SKY_EPHEM_DIR", os.path.join(HERE, "ephem"))   # the app's own copy of de440s.bsp
+
+
+def find_edge():
+    """msedge.exe, searched as the launcher does (Program Files (x86), then Program Files); PREVIEW_EDGE
+    may name another copy. None when Edge is not installed (finding SB-028: the path was fixed)."""
+    own = os.environ.get("PREVIEW_EDGE")
+    if own and os.path.exists(own):
+        return own
+    for base in (os.environ.get("ProgramFiles(x86)"), os.environ.get("ProgramFiles")):
+        if base:
+            p = os.path.join(base, "Microsoft", "Edge", "Application", "msedge.exe")
+            if os.path.exists(p):
+                return p
+    return None
+
+
 OUT = os.path.join(HERE, "previews")
 
 CASES = [
@@ -59,12 +74,16 @@ def page_html(name, page, trad, state):
 
 
 def shot(html_path, png_path, height):
+    edge = find_edge()
+    if not edge:
+        print("Microsoft Edge was not found; set PREVIEW_EDGE to msedge.exe", flush=True)
+        return 0
     for attempt in range(7):
         profile = tempfile.mkdtemp(prefix="px_edge_")   # Edge needs a writable profile folder of its own here
         if os.path.exists(png_path):
             os.remove(png_path)
         try:
-            subprocess.run([EDGE, "--no-sandbox", "--disable-features=NetworkServiceSandbox", "--headless=new",
+            subprocess.run([edge, "--no-sandbox", "--disable-features=NetworkServiceSandbox", "--headless=new",
                             "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={profile}", f"--window-size=1280,{height}",
                             f"--screenshot={png_path}", "file:///" + html_path.replace(os.sep, "/")],
                            capture_output=True, timeout=90)

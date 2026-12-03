@@ -1,6 +1,5 @@
 """TEST-ONLY stub of the Engine track's calendars.py (CONTRACT.md names). Not shipped as app code."""
 from dataclasses import dataclass
-from datetime import date
 NAME = {"gregorian": "Gregorian", "julian": "Julian", "revised_julian": "Revised Julian",
         "coptic": "Coptic", "ethiopian": "Ethiopian", "byzantine": "Byzantine"}
 ERA = {"gregorian": "AD", "julian": "AD", "revised_julian": "AD", "coptic": "AM (Anno Martyrum)",

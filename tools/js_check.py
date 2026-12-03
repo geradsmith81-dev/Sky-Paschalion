@@ -10,7 +10,6 @@ Run from the app folder:  python tools/js_check.py
 import ast
 import json
 import os
-import re
 import sys
 
 import quickjs
@@ -98,7 +97,7 @@ def main():
             c = quickjs.Context()
             c.eval(MOCK + "var DeviceOrientationEvent = function(){};\n" + src.replace("export default function", "var __m = function"))
             ok(True, name)
-        except Exception as ex:
+        except Exception as ex:  # noqa: BLE001 - developer check: the error is reported as a failed case
             ok(False, f"{name} syntax: {ex}")
 
     # static drawing (no compass yet): dial 0, arrow = bearing

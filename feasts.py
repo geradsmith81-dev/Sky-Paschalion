@@ -47,7 +47,7 @@ from datetime import date, timedelta
 
 try:  # Engine track module (same name/signature as CONTRACT.md)
     import paschalion as _pas
-except Exception:  # pragma: no cover - fallback only
+except ImportError:  # pragma: no cover - fallback only
     _pas = None
 
 import sects
@@ -603,23 +603,54 @@ def fasts_for(tradition_key, gregorian_year):
     return _compute(trad, gregorian_year)[1]
 
 
+WEEKLY_FAST_YEARS = (2, 9998)
+
+
 def weekly_fast_days(tradition_key, gregorian_year):
     """Wednesdays and Fridays kept as fast days (Fridays only for the Latin Church), excluding
     the fifty days from Pascha to Pentecost and the days of the tradition's major/great feasts.
     Byzantine use also excludes 25 Dec-4 Jan, the week after Publican & Pharisee and Trinity week.
-    Simplified: no fish/oil gradations, no local customs."""
+    Simplified: no fish/oil gradations, no local customs.
+
+    Supported years: WEEKLY_FAST_YEARS (2-9998). Near the end of Python's dates (31 Dec 9999) a neighbouring
+    year's Pascha or Christmas can fall after that last date; such periods cannot touch gregorian_year and are
+    left out (finding SB-029: year 9998 used to raise OverflowError for the Julian-calendar traditions)."""
+    lo, hi = WEEKLY_FAST_YEARS
+    if not lo <= gregorian_year <= hi:
+        raise ValueError(f"weekly_fast_days supports the years {lo}-{hi}, not {gregorian_year}")
     trad = sects.BY_KEY[tradition_key]
     events = feasts_for(tradition_key, gregorian_year)
     feast_days = {d for d, k, r, kind in events if kind == "feast" and RANKS.get(r, (9,))[0] <= 2}
     excluded = set()
+
+    def window(start_fn, days):
+        try:
+            start = start_fn()
+            excluded.update(start + timedelta(days=i) for i in days)
+        except (OverflowError, ValueError):
+            if gregorian_year < hi:                  # only the last supported year reaches past 9999
+                raise
     for yy in (gregorian_year - 1, gregorian_year, gregorian_year + 1):
-        p = easter(yy, trad["paschalion"])
-        excluded |= {p + timedelta(days=i) for i in range(0, 50)}
+        p = None
+        try:
+            p = easter(yy, trad["paschalion"])
+        except (OverflowError, ValueError):
+            if yy <= hi:
+                raise
+        if p is not None:
+            window(lambda: p, range(0, 50))
+            if trad.get("rite") == "byzantine":
+                window(lambda: p, range(-69, -62))                             # week after Publican & Pharisee
+                window(lambda: p, range(49, 57))                               # Trinity week
         if trad.get("rite") == "byzantine":
-            excluded |= {p + timedelta(days=i) for i in range(-69, -62)}     # week after Publican & Pharisee
-            excluded |= {p + timedelta(days=i) for i in range(49, 57)}       # Trinity week
-            for g, y in _in_year(_own("own", trad), 12, 25, yy):
-                excluded |= {g + timedelta(days=i) for i in range(0, 11)}   # 25 Dec - 4 Jan
+            try:
+                christmas = list(_in_year(_own("own", trad), 12, 25, yy))
+            except (OverflowError, ValueError):
+                if yy <= hi:
+                    raise
+                christmas = []
+            for g, y in christmas:
+                window(lambda g=g: g, range(0, 11))                            # 25 Dec - 4 Jan
     days = []
     d = date(gregorian_year, 1, 1)
     while d.year == gregorian_year:

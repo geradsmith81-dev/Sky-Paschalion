@@ -23,18 +23,20 @@ components.v2 (css=) is not applied. theme.apply() also injects theme.ORIENT_LIV
 from __future__ import annotations
 
 import html
+import logging
 import math
 from datetime import datetime, timezone
 
 import streamlit as st
 
-import ornaments as orn
 from theme import ORIENT_LIVE_CSS as CSS
 
 try:   # World Magnetic Model (NOAA/BGS, public domain) through pygeomag (MIT); the coefficient file ships
     from pygeomag import GeoMag   # inside the pygeomag package (pygeomag/wmm/WMM_2025.COF)
     _GM = GeoMag(coefficients_file="wmm/WMM_2025.COF")   # NB: high_resolution=True crashes; do not use it
 except Exception:   # pragma: no cover - the compass still works, only uncorrected for declination
+    logging.getLogger("skypaschalion.compass").warning("magnetic declination unavailable: the compass is not "
+                                                       "corrected for it", exc_info=True)
     _GM = None
 
 TARGETS = {
@@ -54,7 +56,8 @@ def declination(lat: float, lon: float, when: datetime | None = None) -> float |
     try:
         return float(_GM.calculate(glat=float(lat), glon=float(lon), alt=0, time=year,
                                    allow_date_outside_lifespan=True).d)
-    except Exception:
+    except Exception:  # noqa: BLE001 - one place without a declination still gets the uncorrected compass
+        logging.getLogger("skypaschalion.compass").debug("declination failed for %s, %s", lat, lon, exc_info=True)
         return None
 
 

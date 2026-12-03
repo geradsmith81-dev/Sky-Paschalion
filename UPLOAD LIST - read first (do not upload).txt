@@ -1,0 +1,39 @@
+Sky Paschalion: files for the GitHub repository geradsmith81-dev/Sky-Paschalion (update of 2 December 2026)
+
+This folder is an upload set, not a program to run. Upload its contents to the repository through GitHub's
+web page, keeping the folder paths:
+  1. On github.com open geradsmith81-dev/Sky-Paschalion and choose 'Add file' > 'Upload files'.
+  2. Drag in everything in this folder EXCEPT this list and the .streamlit folder (GitHub's web upload skips
+     folders whose names start with a dot). Drag the 'sharedcore' folder in as a whole folder.
+  3. Commit the changes in one commit, so that the app never runs with only part of the update.
+  4. On share.streamlit.io open the app and choose 'Manage app' > 'Reboot app'.
+
+Files that replace the repository's copies:
+  - app.py
+  - common.py
+  - desktop.py
+  - device.py
+  - feasts.py
+  - orient_live.py
+  - pages.py
+  - paschalion.py
+  - sky_engine.py
+  - tests/_stub/calendars.py
+  - tools/apptest_sweep.py
+  - tools/js_check.py
+  - tools/render_previews.py
+  - tools/validate.py
+
+New files:
+  - app_spec.py
+  - sharedcore/ (the shared library, 15 files, version 1.0.0; PINNED.txt records its checksum)
+
+Streamlit settings (config.toml): no change is needed in this update. The file .streamlit/config.toml in this
+folder is the same text as 'config.toml for GitHub (paste).txt'. If the repository has no .streamlit/config.toml
+yet, create it on github.com with 'Add file' > 'Create new file', type the name .streamlit/config.toml and paste
+the text of that file. Do not add server.address to the hosted copy.
+
+Notes:
+  - README.md in the repository is the GitHub version and is left unchanged.
+  - desktop.py and device.py are now short wrappers around the 'sharedcore' folder, and pages.py takes its month
+    list from sharedcore.ui; the hosted app needs that folder and app_spec.py, so upload them in the same commit.
